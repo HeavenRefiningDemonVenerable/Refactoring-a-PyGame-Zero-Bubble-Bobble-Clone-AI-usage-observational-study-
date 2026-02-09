@@ -3,8 +3,8 @@ import sys
 import pygame, pgzero, pgzrun
 
 from app import App
+from input import InputManager
 
-# Keep original version checks (from cavern.py)
 if sys.version_info < (3, 5):
     print("This game requires at least version 3.5 of Python. Please download it from www.python.org")
     sys.exit()
@@ -17,12 +17,10 @@ if pgzero_version < [1, 2]:
     )
     sys.exit()
 
-# Constants (from cavern.py)
 WIDTH = 800
 HEIGHT = 480
 TITLE = "Cavern"
 
-# Sound + music init (from cavern.py)
 try:
     pygame.mixer.quit()
     pygame.mixer.init(44100, -16, 2, 1024)
@@ -32,10 +30,11 @@ except:
     pass
 
 app = App.create()
+inputs = InputManager()
 
 def update():
-    # Still no input system yet; screens can ignore input_state for now
-    app.update(None)
+    input_state = inputs.build(keyboard)
+    app.update(input_state)
 
 def draw():
     app.draw()
